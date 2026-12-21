@@ -21,6 +21,14 @@ proto/v1                 Symlink to the SemRel protobuf contract
 
 ## Installation
 
+```sh
+semrel plugin install @semrel/packager-nfpm
+```
+
+This installs the binary from the registry and records its checksums in
+`.semrel.lock`. See the [plugin documentation] for configuration, prerequisites,
+and dry-run behavior.
+
 Published binaries are distributed through releases and synchronized to
 `registry.semrel.io`.
 
@@ -72,3 +80,5 @@ Dependencies:
 ## License
 
 Apache-2.0
+
+[plugin documentation]: https://www.semrel.io/plugins/packagers/packager-nfpm/
