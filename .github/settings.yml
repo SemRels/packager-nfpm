@@ -49,7 +49,11 @@ rulesets:
       - type: required_status_checks
         parameters:
           strict_required_status_checks_policy: true
-          required_status_checks: []
+          required_status_checks:
+            - context: "Build, test, lint, and scan"
+              integration_id: 15368
+            - context: "Build and Release Containers"
+              integration_id: 15368
     bypass_actors:
       - actor_id: 1
         actor_type: OrganizationAdmin
