@@ -6,7 +6,8 @@
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/SemRels/packager-nfpm/badge)](https://scorecard.dev/viewer/?uri=github.com/SemRels/packager-nfpm)
 [![REUSE status](https://api.reuse.software/badge/github.com/SemRels/packager-nfpm)](https://api.reuse.software/info/github.com/SemRels/packager-nfpm)
 
-nFPM packager plugin for semrel. It creates Linux packages (`deb`, `rpm`, `apk`) by invoking `nfpm package` during the release pipeline.
+nFPM packager plugin for semrel. It creates Linux packages (`deb`, `rpm`, `apk`)
+by invoking `nfpm package` during the release pipeline.
 
 ## Repository Layout
 
@@ -20,7 +21,8 @@ proto/v1                 Symlink to the SemRel protobuf contract
 
 ## Installation
 
-Published binaries are distributed through releases and synchronized to `registry.semrel.io`.
+Published binaries are distributed through releases and synchronized to
+`registry.semrel.io`.
 
 ## Development
 
@@ -45,7 +47,10 @@ plugins:
 
 ## Options
 
-Every option can be set as an entry under `args` in `.semrel.yaml`. semrel passes each entry to the plugin as the environment variable shown in the table, so you can also set that variable directly (for example in your CI environment) instead of using `args`.
+Every option can be set as an entry under `args` in `.semrel.yaml`. semrel
+passes each entry to the plugin as the environment variable shown in the table,
+so you can also set that variable directly (for example in your CI environment)
+instead of using `args`.
 
 | Argument | Environment variable | Required | Description | Default |
 | --- | --- | --- | --- | --- |
@@ -63,3 +68,7 @@ Release context:
 Dependencies:
 
 - `nfpm` must be installed and available on `PATH`.
+
+## License
+
+Apache-2.0
