@@ -36,7 +36,7 @@ func TestRunCommandsDryRun(t *testing.T) {
 
 	var out bytes.Buffer
 	var errBuf bytes.Buffer
-	err := RunCommands([][]string{{"nfpm", "package", "--config", "nfpm.yaml"}}, &out, &errBuf, true)
+	err := RunCommands([][]string{{"nfpm", "package", "--config", "nfpm.yaml"}}, nil, &out, &errBuf, true)
 	require.NoError(t, err)
 	require.Contains(t, out.String(), "[dry-run] would run")
 }

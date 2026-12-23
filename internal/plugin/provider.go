@@ -69,7 +69,9 @@ func BuildCommands(configPath, targetDir string, packagers []string) [][]string 
 	return commands
 }
 
-func RunCommands(commands [][]string, stdout, stderr io.Writer, dryRun bool) error {
+// RunCommands runs the nfpm commands with env as their environment (nil
+// inherits the plugin's environment). In dry-run mode it only reports them.
+func RunCommands(commands [][]string, env []string, stdout, stderr io.Writer, dryRun bool) error {
 	for _, args := range commands {
 		if dryRun {
 			_, _ = fmt.Fprintf(stderr, "[dry-run] packager-nfpm: would publish package with %s\n", strings.Join(args, " "))
@@ -78,6 +80,7 @@ func RunCommands(commands [][]string, stdout, stderr io.Writer, dryRun bool) err
 		}
 
 		cmd := exec.Command(args[0], args[1:]...)
+		cmd.Env = env
 		cmd.Stdout = stdout
 		cmd.Stderr = stderr
 		if err := cmd.Run(); err != nil {
